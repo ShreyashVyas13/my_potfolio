@@ -1,9 +1,22 @@
 document.addEventListener('DOMContentLoaded', function() {
 
-    // --- Cursor Following Gradient Effect ---
-    const gradient = document.querySelector('.cursor-gradient');
-    document.addEventListener('mousemove', (e) => {
-        gradient.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+    // --- Mobile Navigation (Hamburger Menu) ---
+    const hamburger = document.getElementById('hamburger-icon');
+    const navLinks = document.getElementById('nav-links');
+    const links = document.querySelectorAll('#nav-links li a');
+
+    // Toggle menu on hamburger click
+    hamburger.addEventListener('click', () => {
+        navLinks.classList.toggle('open');
+        hamburger.classList.toggle('open');
+    });
+
+    // Close menu when a link is clicked
+    links.forEach(link => {
+        link.addEventListener('click', () => {
+            navLinks.classList.remove('open');
+            hamburger.classList.remove('open');
+        });
     });
 
     // --- Scroll-Triggered Animations using Intersection Observer ---
@@ -39,7 +52,7 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    // --- Typewriter Effect (from previous version) ---
+    // --- Typewriter Effect ---
     const typewriterElement = document.getElementById('typewriter');
     const roles = ["Web Developer", "Game Developer"];
     let roleIndex = 0;
